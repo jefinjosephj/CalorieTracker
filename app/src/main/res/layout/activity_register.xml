@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/registerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app"
+    android:fillViewport="true"
+    tools:context=".RegisterActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/TextCalorieTracker_ScreenTitle"
+            android:text="@string/create_account_title"
+            android:textColor="@color/app_text" />
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_avatar"
+            android:contentDescription="@string/app_logo"
+            android:padding="14dp"
+            android:src="@drawable/ic_app_logo" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            style="@style/TextCalorieTracker_BodyLarge"
+            android:text="@string/register_subtitle"
+            android:textColor="@color/app_text_muted" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_card_peach"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextCalorieTracker_SectionTitle"
+                android:text="@string/personal_details"
+                android:textColor="@color/app_text" />
+
+            <EditText
+                android:id="@+id/nameEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:autofillHints="name"
+                android:background="@drawable/bg_input"
+                android:hint="@string/full_name"
+                android:inputType="textPersonName"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/ageEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/age"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="3"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/dobEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:autofillHints="birthDateFull"
+                android:background="@drawable/bg_input"
+                android:digits="0123456789/"
+                android:hint="@string/dob_hint"
+                android:inputType="number"
+                android:maxLength="10"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/nationalityEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/nationality"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/genderEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/gender_hint"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/weightEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/weight_hint"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_blue"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextCalorieTracker_SectionTitle"
+                android:text="@string/account_details"
+                android:textColor="@color/app_text" />
+
+            <EditText
+                android:id="@+id/usernameEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:autofillHints="username"
+                android:background="@drawable/bg_input"
+                android:hint="@string/username"
+                android:inputType="text"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/registerEmailEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:autofillHints="emailAddress"
+                android:background="@drawable/bg_input"
+                android:hint="@string/email_address"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/registerPasswordEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:autofillHints="newPassword"
+                android:background="@drawable/bg_input"
+                android:hint="@string/password"
+                android:inputType="textPassword"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/confirmPasswordEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:autofillHints="newPassword"
+                android:background="@drawable/bg_input"
+                android:hint="@string/confirm_password"
+                android:inputType="textPassword"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                style="@style/TextCalorieTracker_Caption"
+                android:text="@string/password_rule"
+                android:textColor="@color/app_text_muted" />
+
+            <CheckBox
+                android:id="@+id/detailsConfirmCheckBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:buttonTint="@color/app_primary"
+                android:text="@string/details_confirm"
+                android:textColor="@color/app_text"
+                android:textAppearance="@style/TextCalorieTracker_Body" />
+
+            <Button
+                android:id="@+id/createAccountButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_gradient_action"
+                android:textAppearance="@style/TextCalorieTracker_Button"
+                android:text="@string/create_account"
+                android:textColor="@color/white" />
+
+            <TextView
+                android:id="@+id/backToLoginText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                style="@style/TextCalorieTracker_BodyLarge"
+                android:gravity="center"
+                android:text="@string/back_to_login"
+                android:textColor="@color/app_primary" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
+

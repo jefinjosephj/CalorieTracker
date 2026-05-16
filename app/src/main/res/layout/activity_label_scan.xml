@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/labelScanRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app"
+    android:fillViewport="true"
+    tools:context=".LabelScanActivity"
+    tools:ignore="ButtonStyle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <Button
+            android:id="@+id/backFromLabelScanButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_back_button"
+            android:drawableStart="@drawable/ic_back_arrow"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/app_primary"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/back"
+            android:textAllCaps="false"
+            android:textColor="@color/app_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/label_scan_page_title"
+            android:textColor="@color/app_text"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/label_scan_page_subtitle"
+            android:textColor="@color/app_text_muted"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_card_lilac"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/scan_actions_title"
+                android:textColor="@color/app_text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/captureLabelButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_gradient_action"
+                android:text="@string/capture_label_button"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/uploadLabelButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_outline_button"
+                android:text="@string/upload_label_button"
+                android:textAllCaps="false"
+                android:textColor="@color/app_primary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_soft_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/scan_result_title"
+                android:textColor="@color/app_text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/scannedFoodPreview"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_input"
+                android:contentDescription="@string/food_image_preview"
+                android:padding="24dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_food_placeholder" />
+
+            <EditText
+                android:id="@+id/scannedFoodNameEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/scan_food_name"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <EditText
+                android:id="@+id/scannedQuantityEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="@string/scan_quantity_hint"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal"
+                android:textColor="@color/app_text"
+                android:textColorHint="@color/app_text_muted" />
+
+            <TextView
+                android:id="@+id/scannedResultText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_input"
+                android:padding="14dp"
+                android:text="@string/scan_result_placeholder"
+                android:textColor="@color/app_text_muted"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/calculateScannedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_gradient_action"
+                android:text="@string/scan_calculate_button"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/useScannedResultButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_outline_button"
+                android:text="@string/use_scanned_result"
+                android:textAllCaps="false"
+                android:textColor="@color/app_primary" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
+

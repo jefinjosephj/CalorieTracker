@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/welcomeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app"
+    android:fillViewport="true"
+    tools:context=".WelcomeActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_avatar"
+            android:contentDescription="@string/app_logo"
+            android:padding="18dp"
+            android:src="@drawable/ic_app_logo" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            style="@style/TextCalorieTracker_DisplayTitle"
+            android:text="@string/welcome_title"
+            android:textColor="@color/app_text" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            style="@style/TextCalorieTracker_BodyLarge"
+            android:text="@string/welcome_subtitle"
+            android:textColor="@color/app_text_muted" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_card_teal"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/TextCalorieTracker_SectionTitle"
+                android:text="@string/welcome_card_title"
+                android:textColor="@color/app_text" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                style="@style/TextCalorieTracker_BodyLarge"
+                android:text="@string/welcome_feature_one"
+                android:textColor="@color/app_text" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                style="@style/TextCalorieTracker_BodyLarge"
+                android:text="@string/welcome_feature_two"
+                android:textColor="@color/app_text" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                style="@style/TextCalorieTracker_BodyLarge"
+                android:text="@string/welcome_feature_three"
+                android:textColor="@color/app_text" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/welcomeLoginButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_gradient_action"
+            android:textAppearance="@style/TextCalorieTracker_Button"
+            android:text="@string/get_started_login"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/welcomeRegisterButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_outline_button"
+            android:textAppearance="@style/TextCalorieTracker_Button"
+            android:text="@string/get_started_register"
+            android:textColor="@color/app_primary" />
+    </LinearLayout>
+</ScrollView>
+

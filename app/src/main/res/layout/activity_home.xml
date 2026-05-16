@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app"
+    tools:context=".HomeActivity"
+    tools:paddingTop="36dp"
+    tools:paddingBottom="20dp"
+    tools:ignore="UseCompatTextViewDrawableXml,DisableBaselineAlignment,SetTextI18n,TooManyViews">
+
+    <LinearLayout
+        android:id="@+id/homeTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_app"
+        android:elevation="3dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="20dp"
+        android:paddingTop="12dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="12dp">
+
+        <ImageButton
+            android:id="@+id/menuButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/open_menu"
+            android:padding="10dp"
+            android:scaleType="center"
+            android:src="@drawable/ic_menu" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            style="@style/TextCalorieTracker_Header"
+            android:text="@string/app_name"
+            android:textColor="@color/app_text" />
+
+        <TextView
+            android:id="@+id/avatarText"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_avatar"
+            android:gravity="center"
+            style="@style/TextCalorieTracker_Caption"
+            android:text="@string/you_label"
+            android:textColor="@color/app_primary_dark" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/homeContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:layout_marginTop="72dp">
+
+        <LinearLayout
+            android:id="@+id/dashboardContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingTop="12dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="112dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_back_arrow"
+                    app:tint="@color/app_text_muted" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/today"
+                    android:textColor="@color/app_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:rotation="180"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_back_arrow"
+                    app:tint="@color/app_text_muted" />
+            </LinearLayout>
+
+            <com.example.calorietracker.NutritionRingView
+                android:id="@+id/calorieRingView"
+                android:layout_width="230dp"
+                android:layout_height="230dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:id="@+id/macroRingRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.example.calorietracker.NutritionRingView
+                    android:id="@+id/proteinRingView"
+                    android:layout_width="0dp"
+                    android:layout_height="108dp"
+                    android:layout_weight="1" />
+
+                <com.example.calorietracker.NutritionRingView
+                    android:id="@+id/carbsRingView"
+                    android:layout_width="0dp"
+                    android:layout_height="108dp"
+                    android:layout_weight="1" />
+
+                <com.example.calorietracker.NutritionRingView
+                    android:id="@+id/fatsRingView"
+                    android:layout_width="0dp"
+                    android:layout_height="108dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/calorieCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_card_teal"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/TextCalorieTracker_CardTitle"
+                    android:text="@string/daily_goal"
+                    android:textColor="@color/app_text" />
+
+                    <TextView
+                        android:id="@+id/dailyProgressPercentText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_goal_badge"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="6dp"
+                        style="@style/TextCalorieTracker_NavLabel"
+                        android:text="@string/daily_progress_percent"
+                        android:textColor="@color/black" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/calorieGoalText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    style="@style/TextCalorieTracker_Body"
+                    android:text="@string/mock_calorie_goal"
+                    android:textColor="@color/app_text" />
+
+                <ProgressBar
+                    android:id="@+id/calorieProgressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="14dp"
+                    android:max="2000"
+                    android:progress="1480"
+                    android:progressBackgroundTint="@color/app_border"
+                    android:progressTint="@color/app_primary" />
+
+                <TextView
+                    android:id="@+id/caloriesRemainingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    style="@style/TextCalorieTracker_Body"
+                    android:text="@string/calories_remaining"
+                    android:textColor="@color/app_text"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    style="@style/TextCalorieTracker_Caption"
+                    android:text="@string/dashboard_goal_hint"
+                    android:textColor="@color/app_text" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/proteinTargetCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card_blue"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/TextCalorieTracker_CardTitle"
+                    android:text="@string/protein_target_title"
+                    android:textColor="@color/app_text" />
+
+                <TextView
+                    android:id="@+id/proteinGoalText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    style="@style/TextCalorieTracker_Body"
+                    android:text="@string/protein_goal_placeholder"
+                    android:textColor="@color/app_text" />
+
+                <TextView
+                    android:id="@+id/proteinRemainingText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    style="@style/TextCalorieTracker_Body"
+                    android:text="@string/protein_remaining_placeholder"
+                    android:textColor="@color/app_text"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/proteinGoalHintText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    style="@style/TextCalorieTracker_Caption"
+                    android:text="@string/protein_goal_hint"
+                    android:textColor="@color/app_text" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                style="@style/TextCalorieTracker_Header"
+                android:text="@string/quick_actions"
+                android:textColor="@color/app_text" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/manualEntryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_quick_action_primary"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_goal_badge"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_drawer_add_food"
+                        app:tint="@color/app_primary_dark" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        tools:ignore="NestedWeights">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/TextCalorieTracker_CardTitle"
+                            android:text="@string/manual_entry_button"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            style="@style/TextCalorieTracker_Caption"
+                            android:text="@string/quick_action_manual_hint"
+                            android:textColor="@color/black" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/labelScanButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_quick_action_secondary"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_goal_badge"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_nav_add_food"
+                        app:tint="@color/app_primary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        tools:ignore="NestedWeights">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/TextCalorieTracker_CardTitle"
+                            android:text="@string/label_scan_button"
+                            android:textColor="@color/app_primary_dark" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            style="@style/TextCalorieTracker_Caption"
+                            android:text="@string/quick_action_label_hint"
+                            android:textColor="@color/app_primary_dark" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/foodScanButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_quick_action_secondary"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_goal_badge"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_food_placeholder"
+                        app:tint="@color/app_primary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        tools:ignore="NestedWeights">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/TextCalorieTracker_CardTitle"
+                            android:text="@string/food_scan_button"
+                            android:textColor="@color/app_primary_dark" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            style="@style/TextCalorieTracker_Caption"
+                            android:text="@string/quick_action_food_hint"
+                            android:textColor="@color/app_primary_dark" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/statisticsButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_quick_action_secondary"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_goal_badge"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_drawer_stats"
+                        app:tint="@color/app_primary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        tools:ignore="NestedWeights">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="@style/TextCalorieTracker_CardTitle"
+                            android:text="@string/statistics_button"
+                            android:textColor="@color/app_primary_dark" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            style="@style/TextCalorieTracker_Caption"
+                            android:text="@string/quick_action_stats_hint"
+                            android:textColor="@color/app_primary_dark" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                style="@style/TextCalorieTracker_Header"
+                android:text="@string/today_meals"
+                android:textColor="@color/app_text" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                style="@style/TextCalorieTracker_Caption"
+                android:text="@string/today_meals_hint"
+                android:textColor="@color/app_text" />
+
+            <LinearLayout
+                android:id="@+id/mealCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_blue"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/latest_meals_title"
+                        android:textColor="@color/app_text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/mealsLoggedBadgeText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_goal_badge"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/meals_logged"
+                        android:textColor="@color/black"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/mealTitleOneText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/sample_meal_one"
+                    android:textColor="@color/app_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/mealMacroOneText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/sample_meal_one_macro"
+                    android:textColor="@color/app_text"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/mealTitleTwoText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/sample_meal_two"
+                    android:textColor="@color/app_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/mealMacroTwoText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/sample_meal_two_macro"
+                    android:textColor="@color/app_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_bottom_nav"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp">
+
+        <TextView
+            android:id="@+id/bottomTodayButton"
+            style="@style/TextCalorieTracker_NavLabel"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_selected"
+            android:clickable="true"
+            android:drawableTop="@drawable/ic_nav_home"
+            android:drawableTint="@color/black"
+            android:drawablePadding="2dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:text="@string/home_label"
+            android:textColor="@color/black" />
+
+        <TextView
+            android:id="@+id/bottomScanButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:drawableTop="@drawable/ic_nav_add_food"
+            android:drawableTint="@color/app_primary_dark"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:drawablePadding="2dp"
+            style="@style/TextCalorieTracker_NavLabel"
+            android:text="@string/add_food_lower"
+            android:textColor="@color/app_primary_dark" />
+
+        <TextView
+            android:id="@+id/bottomHistoryButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:drawableTop="@drawable/ic_nav_history"
+            android:drawableTint="@color/app_primary_dark"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:drawablePadding="2dp"
+            style="@style/TextCalorieTracker_NavLabel"
+            android:text="@string/history"
+            android:textColor="@color/app_primary_dark" />
+
+        <TextView
+            android:id="@+id/bottomStatsButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:drawableTop="@drawable/ic_nav_stats"
+            android:drawableTint="@color/app_primary_dark"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:drawablePadding="2dp"
+            style="@style/TextCalorieTracker_NavLabel"
+            android:text="@string/statistics_button"
+            android:textColor="@color/app_primary_dark" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/drawerOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@color/drawer_overlay"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/sideMenuPane"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:background="@color/app_surface"
+        android:elevation="10dp"
+        android:orientation="vertical"
+        android:padding="22dp"
+        android:visibility="invisible">
+
+        <ImageView
+            android:layout_width="74dp"
+            android:layout_height="74dp"
+            android:contentDescription="@string/app_logo"
+            android:src="@drawable/ic_app_logo" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/side_menu_title"
+            android:textColor="@color/app_text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/side_menu_subtitle"
+            android:textColor="@color/app_text_muted"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/navDashboardButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/bg_drawer_item_selected"
+            android:clickable="true"
+            android:drawableStart="@drawable/ic_drawer_dashboard"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/white"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/nav_dashboard"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navAddFoodButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_drawer_item"
+            android:clickable="true"
+            android:drawableStart="@drawable/ic_drawer_add_food"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/app_primary"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/nav_add_food"
+            android:textColor="@color/app_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navHistoryButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_drawer_item"
+            android:clickable="true"
+            android:drawableStart="@drawable/ic_drawer_history"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/app_primary"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/nav_history"
+            android:textColor="@color/app_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navStatisticsButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_drawer_item"
+            android:clickable="true"
+            android:drawableStart="@drawable/ic_drawer_stats"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/app_primary"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/nav_statistics"
+            android:textColor="@color/app_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navSettingsButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_drawer_item"
+            android:clickable="true"
+            android:drawableStart="@drawable/ic_drawer_settings"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/app_primary"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/nav_settings"
+            android:textColor="@color/app_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navAboutButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_drawer_item"
+            android:clickable="true"
+            android:drawableStart="@drawable/ic_drawer_about"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/app_primary"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/nav_about"
+            android:textColor="@color/app_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/navLogoutButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_drawer_item"
+            android:clickable="true"
+            android:drawableStart="@drawable/ic_drawer_logout"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/app_primary"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/nav_logout"
+            android:textColor="@color/app_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
+

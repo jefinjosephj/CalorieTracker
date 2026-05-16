@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="app_background">#10161C</color>
+    <color name="app_background_bottom">#0B1117</color>
+    <color name="app_surface">#18212B</color>
+    <color name="app_primary">#4FD6D2</color>
+    <color name="app_primary_dark">#9EF0EC</color>
+    <color name="app_accent">#FF8C86</color>
+    <color name="app_text">#F3F7FA</color>
+    <color name="app_text_muted">#AAB8C4</color>
+    <color name="app_border">#2A3643</color>
+    <color name="app_soft_green">#16393A</color>
+    <color name="app_soft_peach">#3D271F</color>
+    <color name="app_soft_blue">#1A2B3D</color>
+    <color name="app_soft_lilac">#2A233C</color>
+    <color name="app_soft_yellow">#45361B</color>
+    <color name="drawer_overlay">#B3000000</color>
+    <color name="macro_protein">#78A8FF</color>
+    <color name="macro_carbs">#FFBD59</color>
+    <color name="macro_fats">#FF8AB7</color>
+</resources>
